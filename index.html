@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pina Pinya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #dc2626;
+            --bg-color: #f5f5f5;
+            --card-bg: #fff;
+            --text-color: #333;
+            --text-secondary: #666;
+            --footer-bg: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --text-color: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --footer-bg: #1a1a1a;
+        }
+
+        /* Header */
+        .header {
+            background: var(--card-bg);
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #991b1b 100%);
+            padding: 12px 40px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .logo-container img {
+            height: 40px;
+            width: auto;
+            display: block;
+        }
+
+        .burger-menu {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .burger-menu span {
+            width: 30px;
+            height: 3px;
+            background: var(--text-color);
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        .burger-menu:hover span {
+            background: var(--primary-color);
+        }
+
+        /* Menu Sidebar */
+        .menu-sidebar {
+            position: fixed;
+            right: -320px;
+            top: 0;
+            width: 320px;
+            height: 100vh;
+            background: var(--card-bg);
+            box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+            transition: right 0.3s;
+            z-index: 200;
+            padding: 30px;
+        }
+
+        .menu-sidebar.active {
+            right: 0;
+        }
+
+        .menu-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .menu-item {
+            margin: 30px 0;
+        }
+
+        .menu-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .theme-toggle {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .theme-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--text-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .theme-btn.active,
+        .theme-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .volume-control {
+            margin-top: 10px;
+        }
+
+        .volume-control input {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .volume-value {
+            display: block;
+            margin-top: 5px;
+            color: var(--text-secondary);
+        }
+
+        /* Search Section */
+        .search-section {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .search-box {
+            display: inline-flex;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            gap: 10px;
+            min-width: 400px;
+        }
+
+        .search-icon {
+            width: 20px;
+            height: 20px;
+            fill: var(--text-secondary);
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            font-size: 16px;
+            width: 100%;
+            background: transparent;
+            color: var(--text-color);
+        }
+
+        /* Video Grid */
+        .video-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .video-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: rgba(220, 38, 38, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .play-icon:hover {
+            background: rgba(220, 38, 38, 1);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .play-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+            margin-left: 5px;
+        }
+
+        .duration {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+
+        .video-stats {
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .eye-icon {
+            width: 16px;
+            height: 16px;
+            fill: var(--text-secondary);
+            vertical-align: middle;
+            margin-right: 3px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0,0,0,0.8);
+            z-index: 300;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: block;
+        }
+
+        .modal-content {
+            max-width: 900px;
+            margin: 50px auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            z-index: 301;
+        }
+
+        .modal-video {
+            position: relative;
+            width: 100%;
+            height: 500px;
+        }
+
+        .modal-video img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mixing-screen {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #dc2626, #991b1b, #dc2626);
+            background-size: 400% 400%;
+            animation: mixing 2s ease infinite;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .mixing-screen.active {
+            display: flex;
+        }
+
+        @keyframes mixing {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .modal-info {
+            padding: 30px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #991b1b;
+        }
+
+        .download-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .related-videos {
+            margin-top: 30px;
+        }
+
+        .related-videos h3 {
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        /* Pagination */
+        .pagination {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .pagination button {
+            background: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 10px 18px;
+            margin: 0 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .pagination button:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .pagination button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--footer-bg);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .footer p {
+            margin: 5px 0;
+        }
+
+        .footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .search-box {
+                min-width: 90%;
+            }
+
+            .logo-container {
+                padding: 10px 25px;
+            }
+
+            .video-thumbnail {
+                height: 200px;
+            }
+
+            .modal-video {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-container">
+            <img src="https://via.placeholder.com/150x40/dc2626/ffffff?text=PINA+PINYA" alt="Pina Pinya Logo">
+        </div>
+        <div class="burger-menu" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <!-- Menu Sidebar -->
+    <div class="menu-sidebar" id="menuSidebar">
+        <div class="menu-close" onclick="toggleMenu()">&times;</div>
+        
+        <div class="menu-item">
+            <h3>Theme</h3>
+            <div class="theme-toggle">
+                <button class="theme-btn active" onclick="setTheme('light')">Light</button>
+                <button class="theme-btn" onclick="setTheme('dark')">Dark</button>
+            </div>
+        </div>
+
+        <div class="menu-item">
+            <h3>Volume</h3>
+            <div class="volume-control">
+                <input type="range" min="0" max="100" value="50" id="volumeSlider" oninput="updateVolume(this.value)">
+                <span class="volume-value" id="volumeValue">Volume: 50%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-section">
+        <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24">
+                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+            <input type="text" placeholder="Search videos...">
+        </div>
+    </div>
+
+    <!-- Video Container -->
+    <div class="video-container" id="videoContainer">
+        <!-- Videos will be generated here -->
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        <button class="active" onclick="changePage(1)">1</button>
+        <button onclick="changePage(2)">2</button>
+        <button onclick="changePage(3)">3</button>
+        <button onclick="changePage(4)">4</button>
+        <button onclick="changePage(5)">5</button>
+        <button onclick="alert('More pages coming soon!')">More</button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p><strong>Pina Pinya</strong> - Your Video Platform</p>
+        <p>&copy; 2026 Pina Pinya. All rights reserved.</p>
+        <p><a href="#">Terms</a> | <a href="#">Privacy</a> | <a href="#">Contact</a></p>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-close" onclick="closeModal()">&times;</div>
+        <div class="modal-content">
+            <div class="modal-video" id="modalVideo">
+                <img id="modalImage" src="" alt="">
+                <div class="play-icon" onclick="playVideo()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                </div>
+                <div class="mixing-screen" id="mixingScreen">🎬 MIXING...</div>
+            </div>
+            <div class="modal-info">
+                <div class="modal-title" id="modalTitle"></div>
+                <button class="download-btn">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                    </svg>
+                    Download
+                </button>
+                
+                <div class="related-videos">
+                    <h3>Related Videos</h3>
+                    <div id="relatedVideos"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const videoData = [
+            {title: "This is for img1", views: 183, downloads: 156, duration: "3:04", img: "https://picsum.photos/800/450?random=1"},
+            {title: "This is for img2", views: 427, downloads: 289, duration: "5:22", img: "https://picsum.photos/800/450?random=2"},
+            {title: "This is for img3", views: 892, downloads: 534, duration: "2:45", img: "https://picsum.photos/800/450?random=3"},
+            {title: "This is for img4", views: 651, downloads: 412, duration: "4:18", img: "https://picsum.photos/800/450?random=4"},
+            {title: "This is for img5", views: 1024, downloads: 678, duration: "6:33", img: "https://picsum.photos/800/450?random=5"},
+            {title: "This is for img6", views: 345, downloads: 198, duration: "3:57", img: "https://picsum.photos/800/450?random=6"},
+            {title: "This is for img7", views: 756, downloads: 523, duration: "8:12", img: "https://picsum.photos/800/450?random=7"},
+            {title: "This is for img8", views: 512, downloads: 367, duration: "2:29", img: "https://picsum.photos/800/450?random=8"},
+            {title: "This is for img9", views: 923, downloads: 601, duration: "5:41", img: "https://picsum.photos/800/450?random=9"},
+            {title: "This is for img10", views: 438, downloads: 294, duration: "4:05", img: "https://picsum.photos/800/450?random=10"}
+        ];
+
+        let currentPage = 1;
+
+        function generateVideos(page) {
+            const container = document.getElementById('videoContainer');
+            container.innerHTML = '';
+            
+            // Shuffle data randomly for each page
+            const shuffled = [...videoData].sort(() => Math.random() - 0.5);
+            
+            shuffled.forEach((video, index) => {
+                const card = document.createElement('div');
+                card.className = 'video-card';
+                card.onclick = () => openModal(video);
+                
+                card.innerHTML = `
+                    <div class="video-thumbnail">
+                        <img src="${video.img}" alt="${video.title}">
+                        <div class="play-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </div>
+                        <div class="duration">${video.duration}</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">${video.title}</div>
+                        <div class="video-stats">
+                            <span>
+                                <svg class="eye-icon" viewBox="0 0 24 24">
+                                    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                                </svg>
+                                ${video.views} views
+                            </span>
+                            <span>|</span>
+                            <span>${video.downloads} downloads</span>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        function changePage(page) {
+            currentPage = page;
+            document.querySelectorAll('.pagination button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            generateVideos(page);
+            window.scrollTo(0, 0);
+        }
+
+        function openModal(video) {
+            const modal = document.getElementById('videoModal');
+            document.getElementById('modalImage').src = video.img;
+            document.getElementById('modalTitle').textContent = video.title;
+            
+            // Generate 5 related videos
+            const related = document.getElementById('relatedVideos');
+            related.innerHTML = '';
+            const relatedData = [...videoData].sort(() => Math.random() - 0.5).slice(0, 5);
+            
+            relatedData.forEach(vid => {
+                const relatedCard = document.createElement('div');
+                relatedCard.className = 'video-card';
+                relatedCard.onclick = () => openModal(vid);
+                relatedCard.innerHTML = `
+                    <div class="video-thumbnail">
+                        <img src="${vid.img}" alt="${vid.title}">
+                        <div class="play-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </div>
+                        <div class="duration">${vid.duration}</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">${vid.title}</div>
+                        <div class="video-stats">
+                            <span>
+                                <svg class="eye-icon" viewBox="0 0 24 24">
+                                    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                                </svg>
+                                ${vid.views} views
+                            </span>
+                            <span>|</span>
+                            <span>${vid.downloads} downloads</span>
+                        </div>
+                    </div>
+                `;
+                related.appendChild(relatedCard);
+            });
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('videoModal').classList.remove('active');
+            document.getElementById('mixingScreen').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function playVideo() {
+            const mixing = document.getElementById('mixingScreen');
+            mixing.classList.add('active');
+            
+            setTimeout(() => {
+                mixing.classList.remove('active');
+            }, 3000);
+        }
+
+        function toggleMenu() {
+            document.getElementById('menuSidebar').classList.toggle('active');
+        }
+
+        function setTheme(theme) {
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+            } else {
+                document.body.classList.remove('dark-mode');
+            }
+        }
+
+        function updateVolume(value) {
+            document.getElementById('volumeValue').textContent = `Volume: ${value}%`;
+        }
+
+        // Initialize
+        generateVideos(1);
+    </script>
+</body>
+</html>
