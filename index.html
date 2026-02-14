@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pina Pinya</title>
+    <script src="https://pl28711295.effectivegatecpm.com/b7/e3/92/b7e3929e83071a6a2ea1d8f216c5746a.js"></script>
     <style>
         * {
             margin: 0;
@@ -349,6 +350,7 @@
             color: white;
             font-size: 30px;
             font-weight: bold;
+            z-index: 10;
         }
 
         .mixing-screen.active {
@@ -359,6 +361,64 @@
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
+        }
+
+        .fullscreen-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(220, 38, 38, 0.9);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 5;
+        }
+
+        .fullscreen-btn:hover {
+            background: rgba(220, 38, 38, 1);
+            transform: scale(1.1);
+        }
+
+        .fullscreen-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .modal-video:fullscreen {
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-video:fullscreen img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .modal-video:fullscreen .play-icon {
+            width: 100px;
+            height: 100px;
+        }
+
+        .modal-video:fullscreen .play-icon svg {
+            width: 50px;
+            height: 50px;
+        }
+
+        .modal-video:fullscreen .fullscreen-btn {
+            display: none;
+        }
+
+        .modal-video:fullscreen .mixing-screen {
+            font-size: 50px;
         }
 
         .modal-info {
@@ -477,7 +537,7 @@
     <!-- Header -->
     <div class="header">
         <div class="logo-container">
-            <img src="https://via.placeholder.com/150x40/dc2626/ffffff?text=PINA+PINYA" alt="Pina Pinya Logo">
+            <img src="logo.jpg" alt="Pina Pinya Logo">
         </div>
         <div class="burger-menu" onclick="toggleMenu()">
             <span></span>
@@ -545,7 +605,12 @@
         <div class="modal-content">
             <div class="modal-video" id="modalVideo">
                 <img id="modalImage" src="" alt="">
-                <div class="play-icon" onclick="playVideo()">
+                <div class="fullscreen-btn" onclick="toggleFullscreen(event)">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                    </svg>
+                </div>
+                <div class="play-icon" onclick="playVideo(event)">
                     <svg viewBox="0 0 24 24">
                         <path d="M8 5v14l11-7z"/>
                     </svg>
@@ -554,13 +619,13 @@
             </div>
             <div class="modal-info">
                 <div class="modal-title" id="modalTitle"></div>
-                <button class="download-btn">
+                <button class="download-btn" onclick="handleDownload(event)">
                     <svg viewBox="0 0 24 24">
                         <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
                     </svg>
                     Download
                 </button>
-                
+
                 <div class="related-videos">
                     <h3>Related Videos</h3>
                     <div id="relatedVideos"></div>
@@ -571,16 +636,16 @@
 
     <script>
         const videoData = [
-            {title: "This is for img1", views: 183, downloads: 156, duration: "3:04", img: "https://picsum.photos/800/450?random=1"},
-            {title: "This is for img2", views: 427, downloads: 289, duration: "5:22", img: "https://picsum.photos/800/450?random=2"},
-            {title: "This is for img3", views: 892, downloads: 534, duration: "2:45", img: "https://picsum.photos/800/450?random=3"},
-            {title: "This is for img4", views: 651, downloads: 412, duration: "4:18", img: "https://picsum.photos/800/450?random=4"},
-            {title: "This is for img5", views: 1024, downloads: 678, duration: "6:33", img: "https://picsum.photos/800/450?random=5"},
-            {title: "This is for img6", views: 345, downloads: 198, duration: "3:57", img: "https://picsum.photos/800/450?random=6"},
-            {title: "This is for img7", views: 756, downloads: 523, duration: "8:12", img: "https://picsum.photos/800/450?random=7"},
-            {title: "This is for img8", views: 512, downloads: 367, duration: "2:29", img: "https://picsum.photos/800/450?random=8"},
-            {title: "This is for img9", views: 923, downloads: 601, duration: "5:41", img: "https://picsum.photos/800/450?random=9"},
-            {title: "This is for img10", views: 438, downloads: 294, duration: "4:05", img: "https://picsum.photos/800/450?random=10"}
+            {title: "ditampilkan dengan kejam", views: 19, downloads: 8, duration: "3:04", img: "img1.jpg"},
+            {title: "Ibu masih tetap cantik.", views: 9, downloads: 2, duration: "5:22", img: "img2.jpg"},
+            {title: "chinese new year", views: 203, downloads: 98, duration: "2:45", img: "img3.jpg"},
+            {title: "This is for img4", views: 651, downloads: 412, duration: "4:18", img: "img4.jpg"},
+            {title: "This is for img5", views: 1024, downloads: 678, duration: "6:33", img: "img5.jpg"},
+            {title: "This is for img6", views: 345, downloads: 198, duration: "3:57", img: "img6.jpg"},
+            {title: "This is for img7", views: 756, downloads: 523, duration: "8:12", img: "img7.jpg"},
+            {title: "This is for img8", views: 512, downloads: 367, duration: "2:29", img: "img8.jpg"},
+            {title: "This is for img9", views: 923, downloads: 601, duration: "5:41", img: "img9.jpg"},
+            {title: "This is for img10", views: 438, downloads: 294, duration: "4:05", img: "img10.jpg"}
         ];
 
         let currentPage = 1;
@@ -635,9 +700,15 @@
         }
 
         function openModal(video) {
+            // Trigger popunder
+            triggerPopunder();
+            
             const modal = document.getElementById('videoModal');
             document.getElementById('modalImage').src = video.img;
             document.getElementById('modalTitle').textContent = video.title;
+            
+            // Reset mixing screen
+            document.getElementById('mixingScreen').classList.remove('active');
             
             // Generate 5 related videos
             const related = document.getElementById('relatedVideos');
@@ -683,15 +754,51 @@
             document.getElementById('videoModal').classList.remove('active');
             document.getElementById('mixingScreen').classList.remove('active');
             document.body.style.overflow = 'auto';
+            
+            // Exit fullscreen if active
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            }
         }
 
-        function playVideo() {
+        function playVideo(event) {
+            event.stopPropagation();
+            
+            // Trigger popunder
+            triggerPopunder();
+            
             const mixing = document.getElementById('mixingScreen');
             mixing.classList.add('active');
+            // Keep it active - no timeout to remove it
+        }
+
+        function toggleFullscreen(event) {
+            event.stopPropagation();
             
-            setTimeout(() => {
-                mixing.classList.remove('active');
-            }, 3000);
+            const videoContainer = document.getElementById('modalVideo');
+            
+            if (!document.fullscreenElement) {
+                videoContainer.requestFullscreen().catch(err => {
+                    console.log('Error attempting to enable fullscreen:', err);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        function handleDownload(event) {
+            event.stopPropagation();
+            
+            // Trigger popunder
+            triggerPopunder();
+            
+            alert('Download started!');
+        }
+
+        function triggerPopunder() {
+            // The popunder script will handle this automatically
+            // This is just a placeholder for any custom logic
+            console.log('Popunder triggered');
         }
 
         function toggleMenu() {
